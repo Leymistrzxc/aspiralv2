@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Insights</title>
+<meta name="description" content="Discover your zodiac personality, daily horoscope and sign compatibility.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&family=Inria+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#070C26;overflow-x:hidden;font-family:Inter,sans-serif}
+#wrap{width:100vw;overflow:hidden;position:relative}
+.stage{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;background:radial-gradient(100% 100% at 50% 0%,#17235A 0%,#070C26 70%);overflow:hidden}
+.a{position:absolute;text-decoration:none}
+a.a:focus-visible,a.k:focus-visible{outline:2px solid #E3BE6B}
+.gl{position:absolute;transform:translate(-50%,-50%);line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols","Apple Symbols",sans-serif;white-space:nowrap;text-decoration:none}
+.st{position:absolute;background:#fff}
+.sp{position:absolute;width:12px;height:12px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 50%,0 50%,38% 38%)}
+.flow{position:absolute;left:43.06%;top:152px;width:680px;font:400 12px/15px Inter,sans-serif;color:#EDE8FF}
+.lab{color:#E3BE6B;height:15px}.ln{height:15px;margin-bottom:15px;white-space:nowrap}
+.ch{display:flex;flex-wrap:wrap;gap:12px}
+.ch>*{height:36px;line-height:36px;padding:1px 30px 0;border:1px solid;font-size:12px;white-space:nowrap;text-decoration:none}
+.s{background:#1D2A66;border-color:rgba(227,190,107,.7);color:#fff}
+.c{background:#141F52;border-color:rgba(142,124,214,.7);color:#C9BEF2}
+.p{position:absolute;width:582px;font:400 19px/30px Inter,sans-serif;color:#EDE8FF}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="wrap"><div class="stage" id="st"></div></div>
+<script>
+const S=[
+["Aries","Mar 21 – Apr 19","Fire","Cardinal","Mars","The Ram","Tuesday","Red","Diamond","Aries opens the zodiac year, and it acts like it. Confident,|direct and quick to start things, Aries people lead from the|front and would rather try and adjust than wait and wonder.|Their energy is contagious, and so is their honesty.","Courageous,Energetic,Honest,Confident,Optimistic","Impatient,Impulsive,Short-tempered,Competitive","Aries loves with passion and loyalty, and needs a partner who|can match their pace without trying to slow it down. Fresh|adventures keep the spark alive.","Leo,Sagittarius,Gemini"],
+["Taurus","Apr 20 – May 20","Earth","Fixed","Venus","The Bull","Friday","Green","Emerald","Taurus is steady, sensual and deeply loyal. These are the|people who build slowly, enjoy the good things in life and|keep their word. Once they commit, they rarely let go.","Reliable,Patient,Loyal,Practical,Determined","Stubborn,Possessive,Resistant to change,Indulgent","Taurus shows love through consistency, comfort and thoughtful|gestures. Trust matters most, and it takes time to earn.","Virgo,Capricorn,Cancer"],
+["Gemini","May 21 – Jun 20","Air","Mutable","Mercury","The Twins","Wednesday","Yellow","Pearl","Gemini is curious, quick and endlessly talkative. They collect|ideas, people and experiences, and they adapt to nearly any|situation with wit and charm.","Adaptable,Witty,Curious,Sociable,Quick learner","Restless,Indecisive,Inconsistent,Nervous","Gemini needs conversation and variety. A partner who keeps|them mentally engaged and gives them room to roam keeps them|close.","Libra,Aquarius,Aries"],
+["Cancer","Jun 21 – Jul 22","Water","Cardinal","The Moon","The Crab","Monday","Silver","Moonstone","Cancer is intuitive, nurturing and fiercely protective of the|people they love. They feel deeply, remember everything and|make a home out of any place.","Caring,Intuitive,Loyal,Imaginative,Protective","Moody,Guarded,Clingy,Sensitive to criticism","Cancer loves with devotion and needs emotional safety in|return. Small acts of care mean more than grand gestures.","Scorpio,Pisces,Taurus"],
+["Leo","Jul 23 – Aug 22","Fire","Fixed","The Sun","The Lion","Sunday","Gold","Ruby","Leo is warm, generous and born to be noticed. They bring drama|and heart to everything, and they lift others up as readily as|they take the stage.","Charismatic,Generous,Creative,Loyal,Confident","Proud,Stubborn,Attention-seeking,Dramatic","Leo loves big and wants to be adored in return. Praise,|loyalty and a little spotlight keep the flame going.","Aries,Sagittarius,Libra"],
+["Virgo","Aug 23 – Sep 22","Earth","Mutable","Mercury","The Maiden","Wednesday","Forest green","Sapphire","Virgo is thoughtful, precise and quietly devoted. They notice|the details others miss and show care through practical help,|whether or not anyone asks.","Analytical,Reliable,Hardworking,Observant,Helpful","Overcritical,Anxious,Perfectionist,Reserved","Virgo shows love through effort and attention. A partner who|values honesty and routine feels most at home.","Taurus,Capricorn,Cancer"],
+["Libra","Sep 23 – Oct 22","Air","Cardinal","Venus","The Scales","Friday","Pink","Opal","Libra seeks balance, beauty and fairness. Diplomatic and|charming, they read a room easily and work hard to keep the|peace.","Diplomatic,Gracious,Fair-minded,Social,Artistic","Indecisive,Conflict-averse,People-pleasing,Self-indulgent","Libra is a romantic who wants partnership above all. Harmony,|kindness and shared beauty matter most.","Gemini,Aquarius,Leo"],
+["Scorpio","Oct 23 – Nov 21","Water","Fixed","Mars and Pluto","The Scorpion","Tuesday","Burgundy","Topaz","Scorpio is intense, perceptive and fiercely private. They feel|everything strongly, see through pretence and commit|completely to what matters to them.","Passionate,Resourceful,Brave,Loyal,Perceptive","Secretive,Jealous,Resentful,Controlling","Scorpio loves with total depth and expects honesty in return.|Trust is everything, and once given it lasts.","Cancer,Pisces,Capricorn"],
+["Sagittarius","Nov 22 – Dec 21","Fire","Mutable","Jupiter","The Archer","Thursday","Purple","Turquoise","Sagittarius is a restless optimist with a taste for travel and|big questions. Honest to a fault, they chase freedom, humor|and the next horizon.","Optimistic,Adventurous,Honest,Funny,Open-minded","Blunt,Restless,Overcommitted,Careless with promises","Sagittarius needs a partner who is also a friend and gives|them room to explore. Laughter and shared adventures keep them|close.","Aries,Leo,Aquarius"],
+["Capricorn","Dec 22 – Jan 19","Earth","Cardinal","Saturn","The Sea-Goat","Saturday","Brown","Garnet","Capricorn is disciplined, patient and quietly ambitious. They|set long goals, climb steadily toward them and take|responsibility seriously.","Disciplined,Responsible,Ambitious,Patient,Dependable","Pessimistic,Rigid,Workaholic,Slow to open up","Capricorn is a slow-building, steady partner who shows love by|showing up. Respect and shared goals deepen their bond.","Taurus,Virgo,Scorpio"],
+["Aquarius","Jan 20 – Feb 18","Air","Fixed","Uranus","The Water Bearer","Saturday","Electric blue","Amethyst","Aquarius is original, independent and a little ahead of its|time. They care about people and big ideas, and they like to|do things their own way.","Original,Humanitarian,Independent,Inventive,Open-minded","Detached,Stubborn,Unpredictable,Aloof","Aquarius needs friendship first and freedom throughout. A|partner who respects their independence earns their loyalty.","Gemini,Libra,Sagittarius"],
+["Pisces","Feb 19 – Mar 20","Water","Mutable","Neptune","The Fish","Thursday","Sea green","Aquamarine","Pisces is gentle, imaginative and deeply empathetic. They|absorb the moods around them, think in images and feelings,|and give freely to others.","Compassionate,Artistic,Intuitive,Gentle,Wise","Escapist,Overly trusting,Indecisive,Easily drained","Pisces is a dreamy, devoted romantic who wants emotional|closeness. Tenderness and understanding go further than logic.","Cancer,Scorpio,Taurus"]
+].map((a,i)=>({i,id:a[0].toLowerCase(),n:a[0],d:a[1],el:a[2],mod:a[3],pl:a[4],sy:a[5],day:a[6],col:a[7],st:a[8],ab:a[9],sg:a[10].split(","),ch:a[11].split(","),lv:a[12],m:a[13].split(","),g:String.fromCodePoint(0x2648+i)+"\uFE0E"}));
+const by=id=>S.find(s=>s.id===id),GO="#E3BE6B",LV="#C9BEF2",VI="#8E7CD6",TX="#EDE8FF";
+const LH={12:15,13:16,14:17,15:18,17:21,18:22,19:23,22:27,30:36,32:39,34:41,40:48,46:56};
+function T(t,x,y,o={}){const s=o.s||12,a=o.a||"l",tr=a=="c"?"translateX(-50%)":a=="r"?"translateX(-100%)":"none";
+const css=`left:${x}%;top:${y}%;font:${o.i?"italic ":""}${o.w||400} ${s}px/${LH[s]}px ${o.f||"Inter"},sans-serif;color:${o.c||"#fff"};white-space:nowrap;transform:${tr};text-align:${a=="l"?"left":a=="c"?"center":"right"}`;
+return o.h?`<a class="a" href="${o.h}" style="${css}">${t}</a>`:`<div class="a" style="${css}">${t}</div>`}
+function R(l,r,t,b,css,h){const c=`left:${l}%;top:${t}%;width:${100-l-r}%;height:${100-t-b}%;${css||""}`;return h?`<a class="a" href="${h}" style="${c}"></a>`:`<div class="a" style="${c}"></div>`}
+const G=(g,cx,cy,sz,c)=>`<div class="gl" style="left:${cx}%;top:${cy}%;font-size:${sz}px;color:${c}">${g}</div>`;
+const SPK=(l,t,c)=>`<div class="sp" style="left:${l}%;top:${t}%;background:${c}"></div>`;
+function stars(key,big){let h=0;for(const c of key)h=(h*31+c.charCodeAt(0))>>>0;const q=()=>(h=h*1664525+1013904223>>>0)/4294967296;let o='<div style="position:absolute;inset:0;opacity:.75">';
+for(let i=0;i<62;i++){const z=q()<.2?3:2;o+=`<div class="st" style="left:${(q()*100).toFixed(2)}%;top:${(q()*100).toFixed(2)}%;width:${z}px;height:${z}px"></div>`}
+return o+SPK(3.75,big?47.11:46,LV)+SPK(95.62,big?35.78:32.44,GO)+SPK(96.11,86,LV)+"</div>"}
+const cur=(d=new Date())=>{const m=d.getMonth()+1,x=d.getDate(),t=[[1,20,10],[2,19,11],[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9]];let r=9;t.forEach(v=>{if(m>v[0]||(m==v[0]&&x>=v[1]))r=v[2]});return S[r]};
+function top(act,big){const f=big?[22,"700"]:[12,400],n=big?17:12,y=big?3.22:3.78,cl=k=>k==act?GO:LV;
+return T("Astral Insights",6.94,big?2.67:3.78,{s:f[0],w:f[1],c:GO,h:"#/"})+T("Zodiac signs",77.22,y,{s:n,a:"r",c:cl("z"),h:"#/"})+T("Horoscopes",85,y,{s:n,a:"r",c:cl("h"),h:"#/horoscope"})+T("Compatibility",93.06,y,{s:n,a:"r",c:cl("c"),h:"#/compatibility"})}
+function home(){const n=cur();let o=top("z")+
+`<div class="a" style="left:48.06%;top:7.12%;width:3.88%;height:6.2%;border:1.8px solid ${GO};border-radius:50%"></div><div class="a" style="left:49%;top:8.62%;width:2%;height:3.2%;background:${GO};border-radius:50%"></div><div class="a" style="left:49.5%;top:8.47%;width:1.75%;height:2.8%;background:#0F1844;border-radius:50%"></div>`+
+T("Astral Insights",50,18.44,{a:"c",c:GO})+T("Discover Your Zodiac Personality",50,22.67,{a:"c",c:LV})+
+R(43.75,43.75,27.11,72.89,"border:1px solid rgba(227,190,107,.6);background:#000")+R(49.58,49.58,26.44,72.22,`background:${GO};border-radius:50%`);
+S.forEach((s,i)=>{const L=[6.94,28.89,50.83,72.78][i%4],t=[32.22,53.22,74.22][i/4|0],cx=L+10.14,on=s===n;
+o+=R(L,100-L-20.28,t,100-t-18.34,on?`background:#1D2A66;border:1.5px solid ${GO}`:"background:#141F52;border:1px solid rgba(142,124,214,.4)",`#/sign/${s.id}`)+
+R(cx-2.5,100-cx-2.5,t+1.78,100-t-9.78,"border:1px dashed rgba(142,124,214,.5);pointer-events:none")+G(s.g,cx,t+5.78,40,GO)+
+T(s.n,cx,t+11.56,{s:14,a:"c",f:"Inria Sans"})+T(s.d,cx,t+14,{a:"c",c:LV})+T(s.el+" sign",cx,t+16,{a:"c",c:VI});
+if(on)o+=R(L+15.97,100-L-15.97-3.33,t+1.56,100-t-1.56-2.22,`background:${GO}`)+T("Now",L+15.97+1.665,t+1.84,{a:"c",c:"#070C26"})});
+return o}
+function sign(id){const s=by(id);if(!s)return home();const p=S[(s.i+11)%12],n=S[(s.i+1)%12];
+let o=T("Astral Insights",6.94,3.78,{c:GO,h:"#/"})+T("‹ All signs",93.06,3.78,{a:"r",c:LV,h:"#/"})+
+R(6.94,62.5,11.11,10,"background:#141F52;border:1px solid rgba(227,190,107,.6)")+R(15.97,71.53,17.78,62.22,"border:1px dashed rgba(142,124,214,.5)")+R(16.94,72.5,19.33,63.78,`background:#1D2A66;border:1px solid rgba(227,190,107,.5)`)+G(s.g,22.22,27.78,80,GO)+
+T(s.n,22.22,42.22,{s:32,a:"c"})+T("Born between",22.22,47.11,{a:"c",c:VI})+T(s.d,22.22,50.67,{a:"c",c:GO})+
+R(18.06,73.61,55.56,44.44,"border:1px solid rgba(227,190,107,.6);background:#000")+R(21.88,77.43,55,43.89,`background:${GO};border-radius:50%`);
+[["Ruling planet",s.pl],["Element",s.el],["Modality",s.mod],["Symbol",s.sy],["Lucky day",s.day],["Lucky color",s.col],["Birthstone",s.st]].forEach((r,i)=>{const y=62+i*3.78;o+=T(r[0],9.44,y,{c:VI})+T(r[1],35,y,{a:"r"})+R(9.44,65,y+2.44,100-y-2.44,"border:1px solid rgba(142,124,214,.25);background:#000")});
+const ln=t=>t.split("|").map(x=>`<div class="ln">${x}</div>`).join(""),chips=(a,c,h)=>`<div class="ch">${a.map(x=>h?`<a class="${c}" href="#/sign/${x.toLowerCase()}">${x}</a>`:`<span class="${c}">${x}</span>`).join("")}</div>`;
+o+=R(40.28,6.94,11.11,10,"background:#101A4A;border:1px solid rgba(142,124,214,.4)")+
+`<div class="flow"><div class="lab" style="margin-bottom:23px">Personality</div>${ln(s.ab)}<div class="lab" style="margin:22px 0 11px">Strengths</div>${chips(s.sg,"s")}<div class="lab" style="margin:34px 0 11px">${s.i?"Challenges":"Weaknesses"}</div>${chips(s.ch,"c")}<div class="lab" style="margin:34px 0 19px">Love and compatibility</div>${ln(s.lv)}<div class="lab" style="margin-bottom:11px">Best matches</div>${chips(s.m,"s",1)}</div>`+
+T("‹ "+p.n,6.94,94.89,{c:LV,h:"#/sign/"+p.id})+T("All signs",50,94.89,{a:"c",c:LV,h:"#/"})+T(n.n+" ›",93.06,94.89,{a:"r",c:LV,h:"#/sign/"+n.id});return o}
+function seed(k){let h=0;for(const c of new Date().toISOString().slice(0,10)+k)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const RD=["Your instincts are sharp, and a hidden detail comes to light. Keep|your cards close at work, but let someone you trust see more of|you tonight.","A small plan made today pays off sooner than you expect. Say|yes to the invitation you were about to skip.","Conversation opens a door. Listen first, then ask for what you|actually want.","Slow down where others rush. A quiet hour of focus beats a|busy day of noise.","Someone close needs your steadiness. Offer it without trying|to fix anything."],TP=["Listen for what is not said.","Drink water and take the long way home.","Finish one thing before starting another.","Send the message you have been drafting.","Spend ten minutes outside before noon."];
+function horo(id){const s=by(id)||cur(),sc=s.id=="scorpio",N=["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagi.","Capr.","Aquarius","Pisces"];
+let o=top("h",1)+T("Daily Horoscope",50,7.33,{s:46,w:700,c:GO,a:"c"});
+S.forEach((x,i)=>{const L=8.33+i*7.2573,on=x===s;o+=R(L,100-L-4.1667,18.44,100-18.44-6.667,on?`background:#1D2A66;border:2px solid ${GO}`:"background:#141F52;border:1px solid rgba(142,124,214,.45)",`#/horoscope/${x.id}`)+G(x.g,L+2.083,21.77,26,on?GO:LV)+T(N[i],L+2.083,25.89,{s:13,a:"c",c:on?GO:LV})});
+const v=sc?["Intense",67,"Burgundy","2:00 PM",[77,89,92,81]]:[["Intense","Calm","Bright","Curious","Warm","Focused"][seed(s.id+"m")%6],1+seed(s.id+"n")%99,s.col,(1+seed(s.id+"t")%11)+":00 "+(seed(s.id+"p")%2?"PM":"AM"),[0,1,2,3].map(k=>60+seed(s.id+k)%39)];
+o+=R(6.94,63.89,30.22,8.89,"background:#141F52;border:1px solid rgba(227,190,107,.6)")+R(15.56,72.5,34,46.89,"border:1px dashed rgba(142,124,214,.5)")+R(16.53,73.47,35.56,48.44,"background:#1D2A66;border:1px solid rgba(227,190,107,.5)")+G(s.g,21.53,43.56,72,GO)+
+T(s.n,21.53,52.22,{s:40,w:700,f:"Inria Sans",a:"c"})+T(s.d,21.53,58.89,{s:22,i:1,c:GO,a:"c"});
+[["Mood",v[0]],["Lucky number",v[1]],["Lucky color",v[2]],["Best time",v[3]]].forEach((r,i)=>{o+=T(r[0],9.44,66.78+i*4.44,{s:17,c:VI})+T(r[1],33.61,66.67+i*4.44,{s:18,w:700,a:"r"})+R(9.44,66.39,69.89+i*4.44,100-69.89-i*4.44,"border:1px solid rgba(142,124,214,.25);background:#000")});
+const dt=new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"}),tx=sc?RD[0]:RD[seed(s.id+"r")%RD.length];
+o+=R(38.89,6.94,30.22,8.89,"background:#101A4A;border:1px solid rgba(142,124,214,.4)")+T("Today for "+s.n,41.67,33.11,{s:32,w:700,c:GO})+T(dt,41.67,37.89,{s:19,i:1,c:LV})+
+`<div class="p" style="left:41.67%;top:43.44%">${tx.split("|").map(x=>`<div style="white-space:nowrap">${x}</div>`).join("")}</div>`;
+["Love","Career","Wellness","Luck"].forEach((k,i)=>{const y=i*5.11,p=v[4][i];o+=T(k,41.67,59+y,{s:17,c:VI})+R(51.39,20.83,59.67+y,100-59.67-y-1.11,"background:#1D2A66")+R(51.39,100-51.39-p*.2778,59.67+y,100-59.67-y-1.11,"background:linear-gradient(90deg,#8E7CD6,#E3BE6B)")+T(p+"%",90.28,58.89+y,{s:18,w:700,a:"r"})});
+return o+R(41.67,9.72,80.22,19.78,"background:#000;border:1px solid rgba(142,124,214,.3)")+R(42.01,57.01,83.89,14.56,`background:${GO};border-radius:50%`)+T("Cosmic tip: "+(sc?TP[0]:TP[seed(s.id+"x")%TP.length]),43.89,83.22,{s:19,i:1,c:GO})+T("Sample readings for design purposes",50,94.78,{s:13,a:"c",c:VI})}
+const SC={0:75,1:60,2:85,3:65,4:90,5:55,6:70},CL=["#AA8F76","#4C4188","#D0AE6E","#726081",GO,"#3A328C","#977F79"],EX={Fire:"Two fire signs that fuel each other. They share boldness,|humor and a taste for adventure, and they admire each|other’s confidence. The main risk is a clash of egos, so|taking turns leading keeps things bright.",Earth:"Two earth signs that build something lasting. They share|patience and practical loyalty. The risk is routine, so|plan something unexpected now and then.",Air:"Two air signs who thrive on ideas and talk. They keep each|other curious. The risk is staying in their heads, so|make time for feelings.",Water:"Two water signs with a deep emotional link. They understand|each other without words. The risk is shared moodiness,|so keep a few anchors steady."};
+const dist=(a,b)=>{const d=Math.abs(a-b);return Math.min(d,12-d)};
+function compat(a,b){const x=by(a)||S[0],y=by(b)||S[4],k=dist(x.i,y.i),base=SC[k],ex=x.i==0&&y.i==4||x.i==4&&y.i==0,j=n=>ex?0:seed(x.id+y.id+n)%5-2,
+m=[["Love",base+2+j(1)],["Friendship",base-2+j(2)],["Communication",base-10+j(3)],["Trust",base-14+j(4)]],
+txt=x.el==y.el?EX[x.el]:`${x.el} and ${y.el} meet differently, and that is the appeal.|${x.n} brings ${x.sg[0].toLowerCase()} energy while ${y.n} offers|${y.sg[0].toLowerCase()} strength. Respect the difference and it|becomes a strength.`,
+lbl=base>=88?"A bright, high-energy match":base>=75?"A warm, easy match":base>=65?"A match that grows with effort":"A match that needs care";
+let o=top("c",1)+T("Compatibility",50,7.33,{s:46,w:700,c:GO,a:"c"})+T("See how two signs match",50,14.33,{s:19,i:1,c:LV,a:"c"})+
+R(6.94,47.22,20.22,8.89,"background:#141F52;border:1px solid rgba(227,190,107,.6)");
+[[x,15.97],[y,43.75]].forEach(([s,cx])=>{o+=R(cx-4.305,100-cx-4.305,25.33,100-25.33-13.78,"background:#1D2A66;border:1px solid rgba(227,190,107,.6)")+G(s.g,cx,32.22,58,GO)+T(s.n,cx,40.22,{s:30,w:700,a:"c"})+T(s.el+" sign",cx,44.33,{s:15,i:1,c:LV,a:"c"})});
+o+=R(23.96,64.24,32.22,67.78,"border:1px solid rgba(227,190,107,.6);background:#000")+`<div class="a" style="left:26.11%;top:26.22%;width:7.5%;height:12%;border-radius:50%;background:conic-gradient(from 0deg,${GO} ${base*3.6}deg,#2A3470 0)"></div><div class="a" style="left:calc(26.11% + 8px);top:calc(26.22% + 8px);width:calc(7.5% - 16px);height:calc(12% - 16px);border-radius:50%;background:#0F1844"></div>`+
+T(base+"%",29.86,29.78,{s:30,w:700,a:"c"})+T("match",29.86,34,{a:"c",c:LV})+T(x.n+" and "+y.n,29.86,48.44,{s:34,w:700,c:GO,a:"c"})+T(lbl,29.86,53.44,{s:19,i:1,c:LV,a:"c"});
+m.forEach((r,i)=>{const t=[60.33,64.78,69.22,73.67][i],p=r[1];o+=T(r[0],9.72,t,{s:17,c:VI})+R(20.83,54.17,t+.67,100-t-.67-1.11,"background:#1D2A66")+R(20.83,100-20.83-p*.25,t+.67,100-t-.67-1.11,"background:linear-gradient(90deg,#8E7CD6,#E3BE6B)")+T(p+"%",47.92,t-.11,{s:18,w:700,a:"r"})});
+o+=`<div class="p" style="left:9.72%;top:78.44%;width:520px;line-height:27.4px">${txt.split("|").map(l=>`<div style="white-space:nowrap">${l}</div>`).join("")}</div>`+
+R(55.56,6.94,20.22,8.89,"background:#101A4A;border:1px solid rgba(142,124,214,.4)")+T("All pairings",74.3,21.78,{s:32,w:700,c:GO,a:"c"});
+S.forEach((s,i)=>{const on=i==x.i||i==y.i;o+=G(s.g,893+32*i,299,15,on?GO:LV)+G(s.g,857,333+32*i,15,on?GO:LV)});
+for(let i=0;i<12;i++)for(let j=0;j<12;j++){const hl=i==x.i&&j==y.i||i==y.i&&j==x.i;o+=`<a class="a k" title="${S[i].n} and ${S[j].n}" href="#/compatibility/${S[i].id}/${S[j].id}" style="left:${878+32*j}px;top:${318+32*i}px;width:30px;height:30px;background:${CL[dist(i,j)]};${hl?"outline:2px solid #fff;z-index:2":""}"></a>`}
+return o+T("Lower",60.97,82.11,{s:13,c:LV})+R(64.58,20.14,82.33,100-82.33-1.11,"background:linear-gradient(90deg,#8E7CD6,#E3BE6B)")+T("Higher",80.69,82.11,{s:13,c:LV})+T("Simplified chart based on the angle between signs",74.3,85.67,{s:13,c:VI,a:"c"})}
+function route(){const [,p,a,b]=location.hash.slice(1).split("/");let h,t="Astral Insights";
+if(p=="sign"){h=sign(a);t=(by(a)?by(a).n+" · ":"")+t}else if(p=="horoscope"){h=horo(a);t="Horoscopes · "+t}else if(p=="compatibility"){h=compat(a,b);t="Compatibility · "+t}else h=home();
+document.getElementById("st").innerHTML=stars(location.hash||"/",p=="horoscope"||p=="compatibility")+h;document.title=t;window.scrollTo(0,0)}
+function fit(){const k=innerWidth/1440;document.getElementById("st").style.transform=`scale(${k})`;document.getElementById("wrap").style.height=900*k+"px"}
+addEventListener("hashchange",route);addEventListener("resize",fit);route();fit();
+</script></body></html>
