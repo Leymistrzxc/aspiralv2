@@ -22,9 +22,27 @@ a.a:focus-visible,a.k:focus-visible{outline:2px solid #E3BE6B}
 .s{background:#1D2A66;border-color:rgba(227,190,107,.7);color:#fff}
 .c{background:#141F52;border-color:rgba(142,124,214,.7);color:#C9BEF2}
 .p{position:absolute;width:582px;font:400 19px/30px Inter,sans-serif;color:#EDE8FF}
+#mdl a{color:#fff}#mdl a:hover{color:#E3BE6B}
+#about p{font:400 17px/27px Inter,sans-serif;color:#EDE8FF;margin-bottom:18px;max-width:1010px}
+.mrow{left:100px;top:548px;width:1240px;display:flex;gap:20px}
+.mb{width:190px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.mb img{width:150px;height:150px;object-fit:cover;object-position:center 15%;border-radius:12px;background:#fff;border:2px solid transparent;transition:.2s}
+.mb:hover img,.mb:focus-visible img{border-color:#E3BE6B;transform:translateY(-4px)}
+.mb:focus-visible{outline:none}
+.mb b{font:400 18px/22px Inter,sans-serif;color:#E3BE6B;margin-top:14px}
+.mb i{font:400 18px/22px Inter,sans-serif;color:#C9BEF2;font-style:normal}
+.mb span{font:400 12px/15px Inter,sans-serif;color:#8E7CD6;margin-top:6px;padding:0 8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div id="wrap"><div class="stage" id="st"></div></div>
+<script>const TEAM=[
+{n:"Rose Ann Dela Cruz",a:"Rose Ann",b:"Dela Cruz",r:"UI/UX Designer",p:"09265450501",f:"https://www.facebook.com/share/1EdxorrysZ/?mibextid=wwXIfr",i:"images/1.jpg"},
+{n:"Nicah Rein Tagayong",a:"Nicah Rein",b:"Tagayong",r:"Front-End Developer",p:"09637030298",f:"https://www.facebook.com/share/1CeshywbAi/?mibextid=wwXIfr",i:"images/2.jpg"},
+{n:"Mico Lorence M. Garcia",a:"Mico Lorence",b:"M. Garcia",r:"Project Manager & Team Leader",p:"09511559679",f:"https://www.facebook.com/share/19vX8euLG6/?mibextid=wwXIfr",i:"images/3.jpg"},
+{n:"Charliemaigne Diego",a:"Charliemaigne",b:"Diego",r:"Content & Graphics Designer",p:"09995888446",f:"https://www.facebook.com/share/18zaKLgYd1/?mibextid=wwXIfr",i:"images/4.jpg"},
+{n:"Leslie Ann Gebilaguin",a:"Leslie Ann",b:"Gebilaguin",r:"Web Functionality & Testing Specialist",p:"09926922868",f:"https://www.facebook.com/share/1JPT6yCH2N/?mibextid=wwXIfr",i:"images/5.jpg"},
+{n:"Ronalyn Sande",a:"Ronalyn",b:"Sande",r:"Documentation & Presentation Specialist",p:"09355639421",f:"https://www.facebook.com/share/1Mo5CoqZKo/?mibextid=wwXIfr",i:"images/6.jpg"}
+];</script>
 <script>
 const S=[
 ["Aries","Mar 21 – Apr 19","Fire","Cardinal","Mars","The Ram","Tuesday","Red","Diamond","Aries opens the zodiac year, and it acts like it. Confident,|direct and quick to start things, Aries people lead from the|front and would rather try and adjust than wait and wonder.|Their energy is contagious, and so is their honesty.","Courageous,Energetic,Honest,Confident,Optimistic","Impatient,Impulsive,Short-tempered,Competitive","Aries loves with passion and loyalty, and needs a partner who|can match their pace without trying to slow it down. Fresh|adventures keep the spark alive.","Leo,Sagittarius,Gemini"],
@@ -53,12 +71,12 @@ for(let i=0;i<62;i++){const z=q()<.2?3:2;o+=`<div class="st" style="left:${(q()*
 return o+SPK(3.75,big?47.11:46,LV)+SPK(95.62,big?35.78:32.44,GO)+SPK(96.11,86,LV)+"</div>"}
 const cur=(d=new Date())=>{const m=d.getMonth()+1,x=d.getDate(),t=[[1,20,10],[2,19,11],[3,21,0],[4,20,1],[5,21,2],[6,21,3],[7,23,4],[8,23,5],[9,23,6],[10,23,7],[11,22,8],[12,22,9]];let r=9;t.forEach(v=>{if(m>v[0]||(m==v[0]&&x>=v[1]))r=v[2]});return S[r]};
 function hdr(act,big){const f=big?[22,"700"]:[12,400],n=big?17:12,y=big?3.22:3.78,cl=k=>k==act?GO:LV;
-return T("Astral Insights",6.94,big?2.67:3.78,{s:f[0],w:f[1],c:GO,h:"#/"})+T("Zodiac signs",77.22,y,{s:n,a:"r",c:cl("z"),h:"#/"})+T("Horoscopes",85,y,{s:n,a:"r",c:cl("h"),h:"#/horoscope"})+T("Compatibility",93.06,y,{s:n,a:"r",c:cl("c"),h:"#/compatibility"})}
+return T("Astral Insights",6.94,big?2.67:3.78,{s:f[0],w:f[1],c:GO,h:"#/"})+T("Zodiac signs",77.22,y,{s:n,a:"r",c:cl("z"),h:"#/"})+T("Horoscopes",85,y,{s:n,a:"r",c:cl("h"),h:"#/horoscope"})+T("Compatibility",93.06,y,{s:n,a:"r",c:cl("c"),h:"#/compatibility"})+T("Contact",big?68.4:70.4,y,{s:n,a:"r",c:cl("k"),h:"#/contact"})}
 function home(){const n=cur();let o=hdr("z")+
 `<div class="a" style="left:48.06%;top:7.12%;width:3.88%;height:6.2%;border:1.8px solid ${GO};border-radius:50%"></div><div class="a" style="left:49%;top:8.62%;width:2%;height:3.2%;background:${GO};border-radius:50%"></div><div class="a" style="left:49.5%;top:8.47%;width:1.75%;height:2.8%;background:#0F1844;border-radius:50%"></div>`+
 T("Astral Insights",50,18.44,{a:"c",c:GO})+T("Discover Your Zodiac Personality",50,22.67,{a:"c",c:LV})+
 R(43.75,43.75,27.11,72.89,"border:1px solid rgba(227,190,107,.6);background:#000")+R(49.58,49.58,26.44,72.22,`background:${GO};border-radius:50%`);
-S.forEach((s,i)=>{const L=[6.94,28.89,50.83,72.78][i%4],t=[32.22,53.22,74.22][i/4|0],cx=L+10.14,on=s===n;
+S.forEach((s,i)=>{const L=[6.94,28.89,50.83,72.78][i%4],t=[32.22,53.22,74.22][i/4|0],cx=L+10.14,on=false;
 o+=R(L,100-L-20.28,t,100-t-18.34,on?`background:#1D2A66;border:1.5px solid ${GO}`:"background:#141F52;border:1px solid rgba(142,124,214,.4)",`#/sign/${s.id}`)+
 R(cx-2.5,100-cx-2.5,t+1.78,100-t-9.78,"border:1px dashed rgba(142,124,214,.5);pointer-events:none")+G(s.g,cx,t+5.78,40,GO)+
 T(s.n,cx,t+11.56,{s:14,a:"c",f:"Inria Sans"})+T(s.d,cx,t+14,{a:"c",c:LV})+T(s.el+" sign",cx,t+16,{a:"c",c:VI});
@@ -105,9 +123,110 @@ R(55.56,6.94,20.22,8.89,"background:#101A4A;border:1px solid rgba(142,124,214,.4
 S.forEach((s,i)=>{const on=i==x.i||i==y.i,c=on?GO:LV,g=(l,t)=>`<div class="gl" style="left:${l}px;top:${t}px;font-size:15px;color:${c}">${s.g}</div>`;o+=g(893+32*i,299)+g(857,333+32*i)});
 for(let i=0;i<12;i++)for(let j=0;j<12;j++){const hl=i==x.i&&j==y.i||i==y.i&&j==x.i;o+=`<a class="a k" title="${S[i].n} and ${S[j].n}" href="#/compatibility/${S[i].id}/${S[j].id}" style="left:${878+32*j}px;top:${318+32*i}px;width:30px;height:30px;background:${CL[dist(i,j)]};${hl?"outline:2px solid #fff;z-index:2":""}"></a>`}
 return o+T("Lower",60.97,82.11,{s:13,c:LV})+R(64.58,20.14,82.33,100-82.33-1.11,"background:linear-gradient(90deg,#8E7CD6,#E3BE6B)")+T("Higher",80.69,82.11,{s:13,c:LV})+T("Simplified chart based on the angle between signs",74.3,85.67,{s:13,c:VI,a:"c"})}
+function contact(){return hdr("k",1)+T("About Us",6.94,9,{s:46,w:700,c:GO})+
+`<div id="about" class="a" style="left:100px;top:178px"><p>Astral Insights is a zodiac guide made by students, for anyone curious about the stars. It brings together sign profiles, daily horoscopes, sign compatibility and a birthday finder to make exploring astrology easier and more fun.</p><p>Born out of late-night conversations about what the stars say, Astral Insights was created to make learning about your sign simple, clear and enjoyable.</p><p>Our goal is to provide a friendly, easy-to-use space where people can discover their personality, love style and best matches through accessible and well-organized features.</p><p>Join us in exploring the zodiac with Astral Insights!</p></div>`+
+T("Developers",6.94,52.2,{s:30,c:"#fff"})+
+`<div class="a mrow">${TEAM.map((m,i)=>`<button class="mb" data-m="${i}" aria-label="View contact details for ${m.n}"><img src="${m.i}" alt="${m.n}"><b>${m.a}</b><i>${m.b}</i><span>${m.r}</span></button>`).join("")}</div>`+T("Tap a photo to see contact details",50,94.78,{s:13,a:"c",c:VI})}
+function closeM(){const m=document.getElementById("mdl");if(m)m.remove()}
+function openM(i){closeM();const m=TEAM[i],d=document.createElement("div"),row=(l,v)=>`<div style="padding:12px 0;border-bottom:1px solid rgba(142,124,214,.25)"><div style="font:400 12px/15px Inter;color:${VI}">${l}</div><div style="font:700 18px/24px Inter;margin-top:4px">${v}</div></div>`;
+d.id="mdl";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",m.n);d.style.cssText="position:absolute;inset:0;background:rgba(7,12,38,.82);z-index:20";
+d.innerHTML=`<div class="a" style="left:370px;top:250px;width:700px;height:400px;background:#101A4A;border:1px solid rgba(227,190,107,.6);display:flex"><img src="${m.i}" alt="${m.n}" style="width:298px;height:398px;object-fit:cover;flex:none"><div style="padding:32px;flex:1;color:#fff"><div style="font:700 26px/32px Inter;color:${GO}">${m.n}</div><div style="font:italic 400 17px/21px Inter;color:${LV};margin:6px 0 20px">${m.r}</div>${row("Contact No.",`<a href="tel:${m.p}">${m.p}</a>`)}${row("Facebook",`<a href="${m.f}" target="_blank" rel="noopener">Open Facebook profile ↗</a>`)}</div><button data-x aria-label="Close" style="position:absolute;right:10px;top:6px;background:none;border:0;color:${LV};font:400 24px/1 Inter;cursor:pointer">✕</button></div>`;
+document.getElementById("st").appendChild(d);d.querySelector("[data-x]").focus()}
+document.getElementById("st").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b)openM(+b.dataset.m);else if(e.target.id=="mdl"||e.target.closest("[data-x]"))closeM()});
+addEventListener("keydown",e=>{if(e.key=="Escape")closeM()});
 function route(){const [,p,a,b]=location.hash.slice(1).split("/");let h,t="Astral Insights";
-if(p=="sign"){h=sign(a);t=(by(a)?by(a).n+" · ":"")+t}else if(p=="horoscope"){h=horo(a);t="Horoscopes · "+t}else if(p=="compatibility"){h=compat(a,b);t="Compatibility · "+t}else h=home();
-document.getElementById("st").innerHTML=stars(location.hash||"/",p=="horoscope"||p=="compatibility")+h;document.title=t;window.scrollTo(0,0)}
+if(p=="sign"){h=sign(a);t=(by(a)?by(a).n+" · ":"")+t}else if(p=="horoscope"){h=horo(a);t="Horoscopes · "+t}else if(p=="compatibility"){h=compat(a,b);t="Compatibility · "+t}else if(p=="contact"){h=contact();t="Contact · "+t}else h=home();
+document.getElementById("st").innerHTML=stars(location.hash||"/",p=="horoscope"||p=="compatibility"||p=="contact")+h;document.title=t;window.scrollTo(0,0)}
 function fit(){const k=innerWidth/1440;document.getElementById("st").style.transform=`scale(${k})`;document.getElementById("wrap").style.height=900*k+"px"}
 addEventListener("hashchange",route);addEventListener("resize",fit);route();fit();
-</script></body></html>
+</script>
+<script>
+/* Birthday search for the zodiac signs (home page only) */
+(function () {
+  const st = document.getElementById("st");
+  const MON = ["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+
+  function parse(s) {
+    s = s.trim().toLowerCase().replace(/,/g, " ").replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1");
+    let m, d, t;
+    if (t = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/)) { m = +t[2]; d = +t[3]; }
+    else if (t = s.match(/^(\d{1,2})[-\/.](\d{1,2})(?:[-\/.]\d{2,4})?$/)) { m = +t[1]; d = +t[2]; if (m > 12) [m, d] = [d, m]; }
+    else if (t = s.match(/^([a-z]{3,})\.?\s*(\d{1,2})(?:\s+\d{4})?$/)) { m = MON.indexOf(t[1].slice(0, 3)) + 1; d = +t[2]; }
+    else if (t = s.match(/^(\d{1,2})\s*([a-z]{3,})\.?(?:\s+\d{4})?$/)) { m = MON.indexOf(t[2].slice(0, 3)) + 1; d = +t[1]; }
+    else return null;
+    const dt = new Date(2000, m - 1, d);
+    return m >= 1 && m <= 12 && dt.getMonth() === m - 1 && dt.getDate() === d ? dt : null;
+  }
+
+  function setup() {
+    ["#sbar", "#snone"].forEach(q => { const e = st.querySelector(q); if (e) e.remove(); });
+
+    const cards = [...st.querySelectorAll(':scope > a.a[href^="#/sign/"]')];
+    if (cards.length !== 12) return;
+
+    const rects = cards.map(c => c.getBoundingClientRect());
+    const groups = cards.map(c => [c]);
+    [...st.children].forEach(el => {
+      if (cards.includes(el) || el.id === "sbar") return;
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      rects.forEach((q, i) => { if (cx >= q.left && cx <= q.right && cy >= q.top && cy <= q.bottom) groups[i].push(el); });
+    });
+    const names = cards.map(c => c.getAttribute("href").split("/").pop());
+
+    const box = document.createElement("input");
+    box.id = "sbar"; box.type = "text"; box.placeholder = "Type your birthday, e.g. Dec 5 or 12/05";
+    box.setAttribute("aria-label", "Search by birthday"); box.autocomplete = "off";
+    box.style.cssText = "position:absolute;left:570px;top:256px;width:300px;height:28px;padding:0 12px;" +
+      "background:#141F52;color:#fff;border:1px solid rgba(142,124,214,.4);outline:none;" +
+      "font:400 12px Inter,sans-serif;text-align:center;z-index:5";
+    box.onfocus = () => box.style.borderColor = "#E3BE6B";
+    box.onblur = () => box.style.borderColor = "rgba(142,124,214,.4)";
+    st.appendChild(box);
+
+    const note = document.createElement("div");
+    note.id = "snone";
+    note.style.cssText = "position:absolute;left:0;right:0;top:420px;text-align:center;display:none;" +
+      "font:italic 400 19px Inter,sans-serif;color:#C9BEF2";
+    note.textContent = "Enter a date like “Dec 5”, “12/05” or “5 December”.";
+    st.appendChild(note);
+
+    function show(keep) {
+      groups.forEach((g, i) => g.forEach(el => {
+        el.style.display = keep === null || keep === i ? "" : "none";
+        el.style.translate = "none";
+      }));
+      note.style.display = "none";
+      if (keep !== null && keep >= 0) {
+        const c = cards[keep];
+        const dx = 720 - (c.offsetLeft + c.offsetWidth / 2), dy = cards[0].offsetTop - c.offsetTop;
+        groups[keep].forEach(el => el.style.translate = dx + "px " + dy + "px");
+      }
+    }
+
+    function filter() {
+      const v = box.value.trim();
+      if (!v) return show(null);
+      const dt = parse(v);
+      if (!dt) { show(-1); note.style.display = "block"; return; }
+      show(S.indexOf(cur(dt)));
+    }
+
+    box.addEventListener("input", filter);
+    box.addEventListener("keydown", e => {
+      if (e.key === "Enter") { const dt = parse(box.value); if (dt) location.hash = "#/sign/" + cur(dt).id; }
+      if (e.key === "Escape") { box.value = ""; filter(); }
+    });
+  }
+
+  setup();
+  addEventListener("hashchange", setup);
+})();
+</script>
+<style id="contact-fix">
+#about{top:150px !important}
+#about p{font-size:16px;line-height:24px;margin-bottom:12px}
+#about + div{top:42% !important}
+.mrow{top:432px}
+.mrow + div{top:78% !important}
+</style>
+</body></html>
