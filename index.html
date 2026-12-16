@@ -126,7 +126,7 @@ return o+T("Lower",60.97,82.11,{s:13,c:LV})+R(64.58,20.14,82.33,100-82.33-1.11,"
 function contact(){return hdr("k",1)+T("About Us",6.94,9,{s:46,w:700,c:GO})+
 `<div id="about" class="a" style="left:100px;top:178px"><p>Astral Insights is a zodiac guide made by students, for anyone curious about the stars. It brings together sign profiles, daily horoscopes, sign compatibility and a birthday finder to make exploring astrology easier and more fun.</p><p>Born out of late-night conversations about what the stars say, Astral Insights was created to make learning about your sign simple, clear and enjoyable.</p><p>Our goal is to provide a friendly, easy-to-use space where people can discover their personality, love style and best matches through accessible and well-organized features.</p><p>Join us in exploring the zodiac with Astral Insights!</p></div>`+
 T("Developers",6.94,52.2,{s:30,c:"#fff"})+
-`<div class="a mrow">${TEAM.map((m,i)=>`<button class="mb" data-m="${i}" aria-label="View contact details for ${m.n}"><img src="${m.i}" alt="${m.n}"><b>${m.a}</b><i>${m.b}</i><span>${m.r}</span></button>`).join("")}</div>`+T("Tap a photo to see contact details",50,94.78,{s:13,a:"c",c:VI})}
+`<div class="a mrow">${TEAM.map((m,i)=>`<button class="mb" data-m="${i}" aria-label="View contact details for ${m.n}"><img src="${m.i}" alt="${m.n}"><b>${m.a}</b><i>${m.b}</i><span>${m.r}</span></button>`).join("")}</div>`}
 function closeM(){const m=document.getElementById("mdl");if(m)m.remove()}
 function openM(i){closeM();const m=TEAM[i],d=document.createElement("div"),row=(l,v)=>`<div style="padding:12px 0;border-bottom:1px solid rgba(142,124,214,.25)"><div style="font:400 12px/15px Inter;color:${VI}">${l}</div><div style="font:700 18px/24px Inter;margin-top:4px">${v}</div></div>`;
 d.id="mdl";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",m.n);d.style.cssText="position:absolute;inset:0;background:rgba(7,12,38,.82);z-index:20";
@@ -174,7 +174,7 @@ addEventListener("hashchange",route);addEventListener("resize",fit);route();fit(
     const names = cards.map(c => c.getAttribute("href").split("/").pop());
 
     const box = document.createElement("input");
-    box.id = "sbar"; box.type = "text"; box.placeholder = "Type your birthday, e.g. Dec 5 or 12/05";
+    box.id = "sbar"; box.type = "text";
     box.setAttribute("aria-label", "Search by birthday"); box.autocomplete = "off";
     box.style.cssText = "position:absolute;left:570px;top:256px;width:300px;height:28px;padding:0 12px;" +
       "background:#141F52;color:#fff;border:1px solid rgba(142,124,214,.4);outline:none;" +
@@ -230,3 +230,7 @@ addEventListener("hashchange",route);addEventListener("resize",fit);route();fit(
 .mrow + div{top:78% !important}
 </style>
 </body></html>
+
+
+
+
